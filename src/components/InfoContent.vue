@@ -43,6 +43,13 @@
         >            
         </InfoText>
         
+        <InfoImageText
+          v-if="item.contentImageText"
+          :image="item.contentImageText.image"
+          :text="item.contentImageText.text"
+        >
+        </InfoImageText>
+
 
         <InfoQR
           v-if="item.contentQR"
@@ -95,6 +102,7 @@ import ChartQR from '@/components/ChartQR.vue'
 import InfoImage from '@/components/InfoImage.vue'
 import UserFeedback from '@/components/UserFeedback.vue'
 import InfoPercent from "@/components/InfoPercent.vue"
+import InfoImageText from '@/components/InfoImageText.vue'
 
 export default {
     name: "InfoContent",
@@ -125,7 +133,8 @@ export default {
         UserFeedback,
         InfoPercent,
         InfoQR,
-        ChartQR
+        ChartQR,
+        InfoImageText
     },
     computed: {
       ...mapGetters([
