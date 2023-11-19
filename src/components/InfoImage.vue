@@ -49,7 +49,8 @@
         </div>
 
         <div 
-        :class="{'image-width-100-percent': contentImage[0].imageWidthPercent===100}"
+        :class="{'image-width-100-percent': contentImage[0].imageWidthPercent===100,
+                'first-image-single': actualView.InternalID === 1}"
         class="image-single"
         v-if="!contentImage[0].isIcon && !contentImage[0].isRightBottom"
         >
@@ -80,6 +81,7 @@
 // import ImageTopLabel from '@/components/game/ImageTopLabel.vue'
 import ImageBottomLabel from '@/components/ImageBottomLabel.vue'
 import ImageBottomLabelSecond from '@/components/ImageBottomLabelSecond.vue'
+import { mapGetters } from 'vuex'
 
 export default {
     name: 'InfoImage',
@@ -95,7 +97,13 @@ export default {
         getImage(index) {
             return require(`@/assets/images/${this.contentImage[index].image}`)
         }
-    }    
+    },
+    computed: {
+      ...mapGetters([
+          "actualView",
+      ])
+   
+    },
 }
 </script>
   

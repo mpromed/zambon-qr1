@@ -86,9 +86,12 @@
     margin-bottom: 35vh;
 }
 .content-wrapper-border{
+    position: absolute;
     border: #0099A1 5px solid;
     border-radius: 20px;
-    width: 80vw;
+    width: 85vw;
+    height: 77vh;
+    margin-bottom: -15vh;
 }
 .content-first-border{
     border: #0099A1 8px solid;

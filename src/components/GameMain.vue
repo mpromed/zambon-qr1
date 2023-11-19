@@ -3,7 +3,7 @@
     <div class="main-wrapper">
         <div
             :style="borderStyle"
-            :class="{'game-view-white': actualView.InternalID > 15}"
+            :class="{'game-view-resume': actualView.InternalID > 22}"
             class="game-view"
          >
   

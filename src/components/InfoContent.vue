@@ -4,9 +4,8 @@
   
   >
   <!-- style="max-height: calc(100vh - 350px);" -->
-
+  <div :class="{'content-wrapper-border': actualView.GeneralBorder }" v-if="actualView.GeneralBorder"></div>
   <div class="content-wrapper"
-  :class="{'content-wrapper-border': actualView.GeneralBorder }"
  
   >
   
