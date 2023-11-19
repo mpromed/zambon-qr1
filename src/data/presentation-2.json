@@ -304,12 +304,12 @@
 
                 {"body":{
                     "type": "info",
-                    "title": "Сформируйте диагноз",
+                    "title": "Сформулируйте диагноз",
                     "InternalID": 13,
                     "bodyContent": [
                         {"contentQR": {                            
                             "questionsObject": {
-                                "question": "Сформируйте диагноз",
+                                "question": "Сформулируйте диагноз",
                                 "variants": [
                                     {
                                         "id": 1,

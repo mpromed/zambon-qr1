@@ -56,8 +56,8 @@ export default {
         font-family: 'Open Sans';
         font-style: normal;
         font-weight: 400;
-        font-size: 20px;
-        line-height: 27px;
+        font-size: 18px;
+        line-height: 22px;
         color: #000000;
         margin-bottom: 6px;
     }
@@ -70,12 +70,12 @@ export default {
         min-width: 35vw !important;
     }
     .progress-bar{
-        height: 30px;
+        height: 15px;
         background: #0099A1;
     }
     .progress-wrapper{
         margin-right: 139px;
-        height: 73px;
+        height: 63px;
         margin-top: 20px;
     }
     .progress-image{

@@ -44,7 +44,7 @@ export default {
     }
     .content-image-text-right{
         width: 70%;
-        padding-left: 65px;
+        padding-left: 3vw;
        
         font-family: 'Inter', sans-serif;
         font-style: normal;

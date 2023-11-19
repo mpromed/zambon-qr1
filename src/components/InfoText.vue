@@ -5,7 +5,9 @@
     :class="{'first-text': InternalID === 1,
             'fifth-text': InternalID === 5,
             'twelve-text': InternalID === 12,
-            'image-text': InternalID === 11 || InternalID === 10 
+            'image-text': InternalID === 11 || InternalID === 10,
+            'med-text': InternalID === 19,
+            'resumes-text': InternalID > 24
             }"
     >            
     </div>
