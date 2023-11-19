@@ -3,6 +3,9 @@
     v-html = "contentText"
     class="info-text"
     :class="{'first-text': InternalID === 1,
+            'fifth-text': InternalID === 5,
+            'twelve-text': InternalID === 12,
+            'image-text': InternalID === 11 || InternalID === 10 
             }"
     >            
     </div>

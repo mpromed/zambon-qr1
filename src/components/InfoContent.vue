@@ -6,6 +6,8 @@
   <!-- style="max-height: calc(100vh - 350px);" -->
   <div :class="{'content-wrapper-border': actualView.GeneralBorder }" v-if="actualView.GeneralBorder"></div>
   <div class="content-wrapper"
+    :class="{'content-wrapper-fifth': actualView.InternalID === 5,
+            'content-wrapper-second': actualView.InternalID === 2  }"
  
   >
   
@@ -18,6 +20,7 @@
             'content-body-qr': item.contentQR,
             'content-first-body': actualView.InternalID === 1 && !item.contentImage,
             'content-first-image': item.contentImage && actualView.InternalID === 1,
+            'content-fifth-subtitle': item.contentText === '<p><b>Риноскопия:</b></p>',
             
             'content-title': item.contentTitle}"
         v-for="(item,index) in actualView.bodyContent"

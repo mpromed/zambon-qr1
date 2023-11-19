@@ -5,6 +5,7 @@
     width: 100%;
     max-height: 100vh;
     display: flex;
+    overflow-y: hidden;
 }
 .game-view{
     /* background-color: #C5EAFF;
@@ -15,11 +16,14 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow-y: auto;
+    overflow-y: hidden;
     overflow-x: hidden;
     flex-grow: 1;
     /* border: #0099A1 8px solid;
     border-radius: 20px; */
+}
+.game-view-resume{
+    margin-top: -12vh;
 }
 .game-view-white{
     background-color: #fff;    
@@ -36,17 +40,25 @@
     justify-content: center;
     min-width: 100vw;
 }
+
 .content-wrapper{
-    /* overflow-y: auto; */
+    /* margin-top: -5vh; */
+    padding-top: 25px;
+    justify-content: center;
+
 
     display: flex;
     flex-direction: column;
-    /* align-items: start; */
-    justify-content: center;
-    /* padding-left: 20px;
-    padding-right: 20px; */
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
 }
-
+.content-wrapper-fifth{
+    margin-bottom: 5vh;
+}
+.content-fifth-subtitle{
+    margin-top: 5vh;
+}
 .content-body{
 
     max-width: 85vw;
@@ -76,7 +88,7 @@
 }
 .content-first-image{
     position: absolute;
-    margin-top: 18vh;
+    margin-top: 12vh;
     height: 300px;
 }
 .content-padding-bottom{
@@ -168,6 +180,9 @@
     margin-left: 9vw;
     color: #0099A1;
 }
+/* .main-title{
+    margin-bottom: 10vh;
+} */
 .content-title{
     justify-content: start;
 }
@@ -187,7 +202,14 @@
     width: 700px;
     margin-bottom: 90px;
     padding: 0;
-
+}
+.fifth-text{
+    padding-top: 0vh;
+    padding-bottom: 2vh;
+}
+.twelve-text{
+    padding-top: 1vh;
+    padding-bottom: 14vh;
 }
 .resume-text{
     font-family: 'Inter', sans-serif;
@@ -236,6 +258,9 @@
     margin-top: 6vh;
     margin-right: 77vw;
 }
+.resume-image{
+    margin-top: -20vh !important;
+}
 .right-bottom-image{
     position: absolute;
     margin-top: -6vh;
@@ -245,7 +270,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    max-height: 520px;
+    max-height: 56vh;
+    height: 56vh;
+    max-width: 70vw;
     /* width: 100%; Добавьте ширину 100% для адаптивности */
 }
 
@@ -997,13 +1024,179 @@
         line-height: 20px !important;
     }
   }
-  @media screen and (max-width: 1520px){
-    
+  @media screen and (max-width: 1525px){
+    .content-first-border {
+        border: #0099A1 8px solid;
+        border-radius: 20px;
+        position: absolute;
+        top: 45px;
+        padding-top: 125px;
+        bottom: 360px;
+        height: 472px;
+    }
+    .first-image-single{
+        height: 300px;
+    }
+    .game-view{
+        min-height: 650px;
+    }
+    .info-image-text{
+        padding-bottom: 6vh;
+        font-size: 18px;
+        line-height: 20px;
+    }
+    .content-image-text-image {
+        width: 90%;
+    }
+    .content-fifth-subtitle {
+        margin-top: 6vh;
+    }
+    .content-wrapper-fifth {
+        margin-bottom: 10vh;
+    }
+    .content-wrapper-second{
+        margin-bottom: 6vh;
+    }
+    .fifth-text {
+        font-size: 18px;
+        line-height: 20px !important;
+        padding-top: 0vh !important;
+        padding-bottom: 2vh !important;
+    }
+    .twelve-text{
+        padding-top: 2vh !important;
+        padding-bottom: 15vh !important;
+        font-size: 20px !important;
+        line-height: 24px !important;
+    }
+    .image-text{
+        padding-top: 4vh !important;
+        padding-bottom: 12vh !important;
+        font-size: 20px !important;
+        line-height: 24px !important;
+    }
+    .info-text{
+        font-size: 18px;
+        line-height: 22px;
+        padding: 35px 100px 30px 100px;
+    }
+    .main-title{
+        margin-bottom: -20px;
+        /* margin-bottom: 10px; */
+    }
+    .chart-qr {
+        padding: 2vh;
+        margin-top: 40px;
+    }
+
+
+    .progress-wrapper {
+        margin-right: 129px;
+        height: 63px;
+        margin-top: 20px;
+    }
+    .progress-text {
+        font-family: 'Open Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 22px;
+        color: #000000;
+        margin-bottom: 6px;
+    }
 
   }
-  @media screen and (max-width: 1465px){
-    .progress-text{
+  @media screen and (max-width: 1367px){
+    .game-main{
+        overflow-x: hidden;
+        overflow-y: hidden;
+    }
+    .resume-image {
+        margin-top: -17vh !important;
+        /* width: 80%; */
+    }
+    .resume-image img{
+        /* margin-top: -20vh !important; */
+        width: 80%;
+    }
+    .content-first-border {
+        border: #0099A1 8px solid;
+        border-radius: 20px;
+        position: absolute;
+        top: 45px;
+        padding-top: 125px;
+        bottom: 360px;
+        height: 472px;
+    }
+    .first-image-single{
+        height: 300px;
+    }
+    .game-view{
+        min-height: 650px;
+    }
+    .info-image-text{
+        padding-bottom: 6vh;
         font-size: 18px;
+        line-height: 20px;
+    }
+    .content-image-text-image {
+        width: 100%;
+    }
+    .content-fifth-subtitle {
+        margin-top: 8vh;
+    }
+    .content-wrapper-fifth {
+        margin-bottom: 10vh;
+    }
+    .content-wrapper-second{
+        margin-bottom: 6vh;
+    }
+    .fifth-text {
+        font-size: 18px;
+        line-height: 20px !important;
+        padding-top: 0vh !important;
+        padding-bottom: 3vh !important;
+    }
+    .twelve-text{
+        padding-top: 0vh !important;
+        padding-bottom: 13vh !important;
+        font-size: 20px !important;
+        line-height: 24px !important;
+    }
+    .image-text{
+        padding-top: 4vh !important;
+        padding-bottom: 12vh !important;
+        font-size: 20px !important;
+        line-height: 24px !important;
+    }
+    .info-text{
+        font-size: 18px;
+        line-height: 22px;
+        padding: 35px 100px 30px 100px;
+    }
+    .main-title{
+        margin-bottom: -20px;
+        /* margin-bottom: 10px; */
+    }
+    .chart-qr {
+        padding: 2vh;
+        margin-top: 40px;
+    }
+
+
+    .progress-wrapper {
+        margin-right: 129px;
+        height: 63px;
+        margin-top: 20px;
+    }
+    .progress-text {
+        font-family: 'Open Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 22px;
+        color: #000000;
+        margin-bottom: 6px;
     }
   }
 @media screen and (max-width: 1242px){

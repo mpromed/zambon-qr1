@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div v-if="actualView.InternalID < 23">
         <!-- <div class="top-stripe"></div> -->
         <!-- <StepIndicator
         

@@ -41,7 +41,8 @@
             :src="getImage(0)" alt="image" 
             >
         </div>
-        <div v-if="contentImage[0].isRightBottom" class="right-bottom-image">
+        <div v-if="contentImage[0].isRightBottom" class="right-bottom-image"
+            :class="{'resume-image': actualView.InternalID > 22}">
             <img
             v-if="contentImage[0].image"
             :src="getImage(0)" alt="image" 
