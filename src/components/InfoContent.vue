@@ -1,0 +1,164 @@
+<template>
+  
+  <div class="content-overflow"
+  
+  >
+  <!-- style="max-height: calc(100vh - 350px);" -->
+
+  <div class="content-wrapper"
+  :class="{'content-wrapper-border': actualView.GeneralBorder }"
+ 
+  >
+  
+    <div class="content-body"
+    :class="{'content-body-border': !item.contentTitle && !item.contentImage && actualView.InternalID != 1 && 
+                                    !item.contentQr && !item.contentChart &&  !actualView.GeneralBorder, 
+            'content-first-border': !item.contentTitle && !item.contentImage && actualView.InternalID === 1,
+            'content-body-image': item.contentImage && actualView.InternalID != 1,
+            
+            'content-body-qr': item.contentQR,
+            'content-first-body': actualView.InternalID === 1 && !item.contentImage,
+            'content-first-image': item.contentImage && actualView.InternalID === 1,
+            
+            'content-title': item.contentTitle}"
+        v-for="(item,index) in actualView.bodyContent"
+        :key="index"
+    >
+        <div :class="{'resume-border-diagnosis': item.contentTitle === 'Диагноз',
+                      'resume-border-medication': item.contentTitle === 'Лечение',
+                      'resume-border-results': item.contentTitle === 'Результаты'}">
+
+        </div>
+
+
+        <InfoTitle
+          v-if="item.contentTitle"
+          :contentTitle="item.contentTitle"
+        >            
+        </InfoTitle>
+
+        <InfoText
+          v-if="item.contentText"
+          :contentText="item.contentText"
+          :InternalID="actualView.InternalID"
+        >            
+        </InfoText>
+        
+
+        <InfoQR
+          v-if="item.contentQR"
+          :contentQR="item.contentQR"
+        >            
+        </InfoQR>
+        
+        <ChartQR
+          v-if="item.contentChart"
+        >            
+        </ChartQR>        
+
+        <InfoImage
+          v-if="item.contentImage"
+          :contentImage="item.contentImage"
+        >
+        </InfoImage>
+
+        <InfoPercent
+          v-if="item.contentPercent"
+        >
+        </InfoPercent>
+        
+    </div>
+
+    <!-- <AcceptCheckbox
+      v-if="actualView.acceptCheckbox"  
+      :isAccept=isAccept
+      @changeAccept = changeAccept
+    /> -->
+
+  <!-- </div> -->
+
+  </div>
+  
+    <UserFeedback
+        v-if="actualView.feedback"
+      />
+
+  </div>
+  </template>
+  
+ <script>
+import { mapActions } from 'vuex'
+import { mapGetters } from 'vuex'
+import InfoTitle from '@/components/InfoTitle.vue'
+import InfoText from '@/components/InfoText.vue'
+import InfoQR from '@/components/InfoQR.vue'
+import ChartQR from '@/components/ChartQR.vue'
+import InfoImage from '@/components/InfoImage.vue'
+import UserFeedback from '@/components/UserFeedback.vue'
+import InfoPercent from "@/components/InfoPercent.vue"
+
+export default {
+    name: "InfoContent",
+    data() {
+      return {
+        isAccept: false,
+        questionsObject: {
+        question: "Как дела?",
+        answers: [
+          {
+            id: 1,
+            name: "Норм",
+          },
+          {
+            id: 2,
+            name: "Не норм",
+          },
+        ],
+        type: 1,
+      },
+
+      }
+    },
+    components: {
+        InfoTitle,
+        InfoText,
+        InfoImage,
+        UserFeedback,
+        InfoPercent,
+        InfoQR,
+        ChartQR
+    },
+    computed: {
+      ...mapGetters([
+          "gameData",
+          "stepNumber",
+          "actualView",
+          "actualProperty"
+      ])
+      // classBodyContent(){
+      //   if (this.actualView.acceptCheckbox) {
+      //     return "px-28 py-6 border-b border-slate-700 flex flex-col"
+      //   }
+      //   else {
+      //     return "px-12 py-6 flex-col flex items-center overflow-y-auto"
+      //   }
+      // }        
+    },
+    methods: {
+      ...mapActions([
+          "setAcceptCheckbox"
+      ]),
+
+      changeAccept() {
+        this.isAccept = !this.isAccept
+        this.setAcceptCheckbox(this.isAccept)
+      },
+
+    }
+
+}
+</script>
+
+<style>
+
+</style>

@@ -1,0 +1,40 @@
+  @font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Opensans'),
+      url("fonts/Opensans/OpenSans-SemiBold.woff2") format("woff2"),
+      url("fonts/Opensans/OpenSans-SemiBold.woff") format("woff");
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Inter'),
+      url('fonts/Inter/Inter-Regular.woff2') format('woff2'),
+  }
+  
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 300;
+    src: local('Inter'),
+      url('fonts/Inter/Inter-LightBETA.woff2') format('woff2'),
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: bold;
+    src: local('Montserrat'),
+      url("fonts/Montserrat/Montserrat-Bold.woff2") format("woff2"),
+      url("fonts/Montserrat/Montserrat-Bold.woff") format("woff");
+  }
+  
+  @font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Montserrat'),
+      url('fonts/Montserrat/Montserrat-Regular.woff2') format('woff2'),
+      url('fonts/Montserrat/Montserrat-Regular.woff') format('woff');
+  }
