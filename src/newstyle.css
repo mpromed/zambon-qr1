@@ -189,7 +189,8 @@
     line-height: 49px;
     text-align: start;
     min-width: 10vw;
-    margin-left: 9vw;
+    /* margin-left: 9vw; */
+    margin-left: 13vw;
     color: #0099A1;
 }
 /* .main-title{
@@ -382,12 +383,10 @@
   .progress-bars-wrap{
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    margin-left: 5vw;
-  }
-  .progress-bars{
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    margin-left: 5vw;
+    /* margin-left: 5vw; */
+
+    column-gap: 139px;
+    row-gap: 10px;
   }
 
 /* Ответы кнопками */
@@ -1105,28 +1104,59 @@
         line-height: 18px !important;
         /* padding-bottom: 4vh; */
     }
+
+    .progress-text{
+        font-family: 'Open Sans';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 27px;
+        color: #000000;
+        margin-bottom: 6px;
+    }
     .progress{
         height: 10px;
         /* max-width: 1240px;
         width: 100%; */
         /* width: 55vw; */
         border: 1px solid #0099A1;
-        min-width: 35vw !important;
+        /* min-width: 35vw !important; */
+        width: 100%;
     }
     .progress-bar{
         height: 10px;
-        background: #0099A1;
+        background: #0099A1;        
     }
     .progress-wrapper{
-        margin-right: 139px;
-        height: 52px;
-        margin-top: 10px;
+        /* margin-right: 139px; */
+        /* height: 73px; */
+        min-height: 53px;
+        /* margin-top: 20px; */
+        display: flex;
+        width: 100%;
+        align-items: end;
+    }
+    .progress-image-column{
+        /* position: absolute;
+        margin-left: -55px;
+        margin-top: 10px; */
+
+        display: flex;
+        /* justify-content: center; */
+        align-items: center;
+        width: 65px;
+        height: 50%;
     }
     .progress-image{
-        position: absolute;
-        margin-left: -55px;
-        margin-top: 10px;
+
     }
+    
+    .progress-text-bar{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+    
   .resume-image{
 
   }

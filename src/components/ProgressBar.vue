@@ -1,16 +1,21 @@
 <template>
-    <div class="progress-wrapper">      
-        <div class="progress-image">
-            <img
-                v-if="rightAnswer && showRightAnswers"
-                :src='getImage()' alt="image">
+    <div class="progress-wrapper">
+
+        <div class="progress-image-column">
+            <div class="progress-image">
+                <img
+                    v-if="rightAnswer && showRightAnswers"
+                    :src='getImage()' alt="image">
+            </div>
         </div>
 
-        <div class="progress-text" v-html="formattedProgressText"></div>
+        <div class="progress-text-bar">
+            <div class="progress-text" v-html="formattedProgressText"></div>
 
-        <div class="progress">
-            <div class="progress-bar" :style="progressWidth"></div>
-        </div>   
+            <div class="progress">
+                <div class="progress-bar" :style="progressWidth"></div>
+            </div>   
+        </div>
 
     </div>
 </template>
@@ -56,8 +61,8 @@ export default {
         font-family: 'Open Sans';
         font-style: normal;
         font-weight: 400;
-        font-size: 18px;
-        line-height: 22px;
+        font-size: 20px;
+        line-height: 27px;
         color: #000000;
         margin-bottom: 6px;
     }
@@ -67,22 +72,41 @@ export default {
         width: 100%; */
         /* width: 55vw; */
         border: 1px solid #0099A1;
-        min-width: 35vw !important;
+        /* min-width: 35vw !important; */
+        width: 100%;
     }
     .progress-bar{
         height: 15px;
-        background: #0099A1;
+        background: #0099A1;        
     }
     .progress-wrapper{
-        margin-right: 139px;
-        height: 63px;
-        margin-top: 20px;
+        /* margin-right: 139px; */
+        /* height: 73px; */
+        min-height: 73px;
+        /* margin-top: 20px; */
+        display: flex;
+        width: 100%;
+        align-items: end;
+    }
+    .progress-image-column{
+        /* position: absolute;
+        margin-left: -55px;
+        margin-top: 10px; */
+
+        display: flex;
+        /* justify-content: center; */
+        align-items: center;
+        width: 65px;
+        height: 100%;
     }
     .progress-image{
-        position: absolute;
-        margin-left: -55px;
-        margin-top: 10px;
+
     }
     
+    .progress-text-bar{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
 </style>
   
