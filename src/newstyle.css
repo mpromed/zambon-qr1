@@ -1014,8 +1014,41 @@
         font-size: 40px;
     }
     .info-text{
-        font-size: 18px;
-        line-height: 22px;
+        font-size: 24px !important;
+        line-height: 28px !important;
+    }
+    .content-image-text-right{
+        font-size: 24px !important;
+        line-height: 28px !important;
+    }
+    .content-fifth-subtitle{
+        height: 8vh;
+    }
+    .first-text{
+        width: 55vw;
+    }
+    .fifth-text{
+        font-size: 18px !important;
+        line-height: 22px !important;
+        padding-bottom: 7vh;
+        padding-top: 2.5vh;
+        margin-bottom: 5vh;
+    }
+    .twelve-text{
+        padding-bottom: 17vh;
+    }
+    .image-text{
+        margin-top: -1vh;
+        padding-bottom: 7vh !important;
+    }
+    .twelve-image-single{
+        height: 50vh !important;
+    }
+    .info-title{
+        padding-bottom: 5px;
+    }
+    .info-title-nineteen{
+        margin-top: -22.5vh;
     }
     .resume-text{
         font-size: 22px !important;
@@ -1027,6 +1060,66 @@
     }
   }
   @media screen and (max-height: 660px){
+    .image-text{
+        font-size: 18px !important;
+        padding-top: 9vh !important;
+        padding-bottom: 14vh !important;
+    }
+    .resumes-text{
+        font-size: 20px !important;
+        line-height: 24px !important;
+        padding: 5vh 10vw 6vh 7vw !important;
+    }
+    .twelve-text{
+        font-size: 18px !important;
+    }
+    .twelve-image-single{
+        margin-top: -3vh;
+        margin-bottom: -4vh;
+    }
+    .twelve-image-single img{
+        height: 30vh;
+    }
+    .content-first-image{
+        margin-top: 15vh;
+    }
+    .first-text{
+        margin-top: 2vh;
+    }
+    .content-wrapper-second{
+        margin-bottom: 20vh;
+    }
+    .content-wrapper-mid{
+        margin-bottom: 17vh;
+    }
+    .fifth-text{
+        font-size: 16px !important;
+        line-height: 20px !important;
+        padding-bottom: 4vh !important;
+        padding-top: 2.5vh;
+        margin-bottom: 14vh;
+        margin-top: -2vh;
+    }
+    .content-image-text-right{
+        font-size: 18px !important;
+        line-height: 22px !important;
+    }
+    .content-image-text{
+        /* padding-top: 15vh; */
+    }
+    .content-fifth-subtitle{
+        height: 10vh;
+        margin-top: 0;
+        padding-top: 9vh;
+        margin-bottom: -3vh;
+    }
+    .icon-image-nineteen{
+        margin-top: -9vh !important;
+    }
+    .content-nineteen-border{
+        height: 48vh;
+        margin-bottom: -15vh;
+    }
     .info-title{
         font-size: 28px;
     }
@@ -1034,8 +1127,8 @@
         font-size: 36px;
     }
     .info-text{
-        font-size: 16px;
-        line-height: 20px;
+        font-size: 20px;
+        line-height: 24px;
     }
     .resume-text{
         font-size: 20px !important;
@@ -1126,8 +1219,8 @@
         margin-bottom: 6px;
     } */
     .info-text{
-        font-size: 14px !important;
-        line-height: 18px !important;
+        /* font-size: 14px !important;
+        line-height: 18px !important; */
         /* padding-bottom: 4vh !important; */
         /* padding-top: 6vh; */
     }
@@ -1158,6 +1251,10 @@
     .progress-bar{
         height: 10px;
         background: #0099A1;        
+    }
+    .progress-bar-wrong{
+       
+        background: #AAAAAA;        
     }
     .progress-wrapper{
         /* margin-right: 139px; */
@@ -1200,14 +1297,14 @@
     line-height: 36px;
   } */
   .content-image-text-left {
-   margin-top: -7vh;
+   /* margin-top: -7vh; */
   }
   .content-image-text-left img{
-    width: 30vh;
+    width: 37vh;
   }
   .fifth-text{
-    padding-bottom: 1vh !important;
-    margin-bottom: 9vh;
+    /* padding-bottom: 1vh !important; */
+    /* margin-bottom: 9vh; */
   }
   .icon-image{
     margin-top: 90px;

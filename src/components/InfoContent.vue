@@ -9,7 +9,8 @@
                 'content-border-small': actualView.GeneralBorder && (actualView.InternalID === 10 || actualView.InternalID === 12) }" v-if="actualView.GeneralBorder"></div>
   <div class="content-wrapper"
     :class="{'content-wrapper-fifth': actualView.InternalID === 5,
-            'content-wrapper-second': actualView.InternalID === 2  }"
+            'content-wrapper-second': actualView.InternalID === 2,
+            'content-wrapper-mid': actualView.InternalID === 3 || actualView.InternalID === 4 || actualView.InternalID === 9 || actualView.InternalID === 17 || actualView.InternalID === 18 }"
  
   >
   
