@@ -35,7 +35,8 @@
         v-else-if="contentImage.length === 1"
         class="content-image-single"
     >
-        <div v-if="contentImage[0].isIcon" class="icon-image">
+        <div v-if="contentImage[0].isIcon" class="icon-image"
+            :class="{'icon-image-nineteen': actualView.InternalID === 19}">
             <img
             v-if="contentImage[0].image"
             :src="getImage(0)" alt="image" 
@@ -51,7 +52,8 @@
 
         <div 
         :class="{'image-width-100-percent': contentImage[0].imageWidthPercent===100,
-                'first-image-single': actualView.InternalID === 1}"
+                'first-image-single': actualView.InternalID === 1,
+                'twelve-image-single': actualView.InternalID === 12}"
         class="image-single"
         v-if="!contentImage[0].isIcon && !contentImage[0].isRightBottom"
         >

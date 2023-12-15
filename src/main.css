@@ -4,7 +4,7 @@
     padding: 0;
 }
 .game-main {
-    background: white;
+    background: url(./assets/images/Zambon-3/background.png);
     display: flex;
     background-repeat: no-repeat;
     background-size: cover;
@@ -17,50 +17,6 @@
     background-size: cover;
     background-position: 50% 50% !important;
 
-}
-.game2{
-    background: url(./assets/images/MidOtit/back2.jpg);
-    background-size: cover;
-}
-.game3{
-    background: url(./assets/images/MidOtit/back3.jpg);
-    background-size: cover;
-}
-.game4{
-    background: url(./assets/images/MidOtit/back4.jpg);
-    background-size: cover;
-}
-.game5{
-    background: url(./assets/images/MidOtit/back5.jpg);
-    background-size: cover;
-}
-.game6{
-    background: url(./assets/images/MidOtit/back6.jpg);
-    background-size: cover;
-}
-.game7{
-    background: url(./assets/images/MidOtit/back7.jpg);
-    background-size: cover;
-}
-.game8{
-    background: url(./assets/images/MidOtit/back8.jpg);
-    background-size: cover;
-}
-.game9{
-    background: url(./assets/images/MidOtit/back9.jpg);
-    background-size: cover;
-}
-.game10{
-    background: url(./assets/images/MidOtit/back10.jpg);
-    background-size: cover;
-}
-.game11{
-    background: url(./assets/images/MidOtit/back11.jpg);
-    background-size: cover;
-}
-.game12{
-    background: url(./assets/images/MidOtit/back12.jpg);
-    background-size: cover;
 }
 
 .main-wrapper{

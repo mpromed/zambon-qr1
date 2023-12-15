@@ -1,14 +1,12 @@
 <template>
-    <div v-if="actualView.InternalID < 23">
         <!-- <div class="top-stripe"></div> -->
         <!-- <StepIndicator
         
         /> -->
-        <GameTitle
-        :titleText = titleText
-        :titleColor="actualView.titleColor"
-        />
-    </div>
+<GameTitle
+:titleText = titleText
+:titleColor="actualView.titleColor"
+/>
 </template>
 
 <script>

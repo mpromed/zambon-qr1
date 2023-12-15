@@ -3,6 +3,7 @@
     <h1 
         :style="textColor"    
         class="main-title"  
+        :class="{'first-main-title': actualView.InternalID === 1,}"
         v-html="titleText"      
     >
 
@@ -10,6 +11,7 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
 export default {
     name: 'GameTitle',
     props: {
@@ -17,6 +19,9 @@ export default {
         titleColor: String
     },
     computed:{
+        ...mapGetters([
+          "actualView",
+      ]),
         textColor(){
             if (this.titleColor) {
                 return {"color": this.titleColor}

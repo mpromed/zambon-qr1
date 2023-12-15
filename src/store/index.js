@@ -26,11 +26,17 @@ export default createStore({
     windowHeight: window.innerHeight,
     questionsQR: {},
     sessionQR: "",
-    serverPath: "https://dev1.med-game.ru", //develop
-    serverURL: "https://dev1.med-game.ru/api/v1",
+    // serverPath: "https://dev1.med-game.ru", //develop
+    // serverURL: "https://dev1.med-game.ru/api/v1",
+
+    serverPath: "https://tech2.med-game.ru", //prod
+    serverURL: "https://tech2.med-game.ru/api/v1",
+
+
     // votingURL: "http://localhost:8081/",
     // votingURL: "https://med-game.ru/sites/default/files/vp/voting/",
-    votingURL: "https://1305a.github.io/voting/",
+    // votingURL: "https://1305a.github.io/voting/",
+    votingURL: "https://qrvoting.med-game.ru/mob/index.html",
     // votingURL: "http://192.168.0.108:8081/",
        
 

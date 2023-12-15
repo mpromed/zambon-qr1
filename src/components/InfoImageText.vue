@@ -49,8 +49,8 @@ export default {
         font-family: 'Inter', sans-serif;
         font-style: normal;
         font-weight: 300;
-        font-size: 20px;
-        line-height: 24px;
+        font-size: 28px;
+        line-height: 34px;
         color: #000000;    
     }
     .content-image-text-right > p{

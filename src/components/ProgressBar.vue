@@ -1,19 +1,19 @@
 <template>
     <div class="progress-wrapper">
 
-        <div class="progress-image-column">
+        <!-- <div class="progress-image-column">
             <div class="progress-image">
                 <img
                     v-if="rightAnswer && showRightAnswers"
                     :src='getImage()' alt="image">
             </div>
-        </div>
+        </div> -->
 
         <div class="progress-text-bar">
             <div class="progress-text" v-html="formattedProgressText"></div>
 
-            <div class="progress">
-                <div class="progress-bar" :style="progressWidth"></div>
+            <div class="progress" :class="{'progress-wrong': showRightAnswers != undefined && showRightAnswers == true && rightAnswer == false}">
+                <div class="progress-bar" :class="{'progress-bar-wrong': showRightAnswers != undefined && showRightAnswers == true && rightAnswer == false}" :style="progressWidth"></div>
             </div>   
         </div>
 
@@ -68,16 +68,21 @@ export default {
     }
     .progress{
         height: 15px;
-        /* max-width: 1240px;
-        width: 100%; */
-        /* width: 55vw; */
         border: 1px solid #0099A1;
-        /* min-width: 35vw !important; */
         width: 100%;
     }
     .progress-bar{
         height: 15px;
         background: #0099A1;        
+    }
+    .progress-wrong{
+        height: 15px;
+        border: 1px solid #AAAAAA !important;
+        width: 100%;
+    }
+    .progress-bar-wrong{
+        height: 15px;
+        background: #AAAAAA;        
     }
     .progress-wrapper{
         /* margin-right: 139px; */

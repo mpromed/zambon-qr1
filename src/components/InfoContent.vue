@@ -4,7 +4,9 @@
   
   >
   <!-- style="max-height: calc(100vh - 350px);" -->
-  <div :class="{'content-wrapper-border': actualView.GeneralBorder }" v-if="actualView.GeneralBorder"></div>
+  <div :class="{'content-wrapper-border': actualView.GeneralBorder,
+                'content-nineteen-border': actualView.GeneralBorder && actualView.InternalID === 19,
+                'content-border-small': actualView.GeneralBorder && (actualView.InternalID === 10 || actualView.InternalID === 12) }" v-if="actualView.GeneralBorder"></div>
   <div class="content-wrapper"
     :class="{'content-wrapper-fifth': actualView.InternalID === 5,
             'content-wrapper-second': actualView.InternalID === 2  }"
@@ -13,7 +15,7 @@
   
     <div class="content-body"
     :class="{'content-body-border': !item.contentTitle && !item.contentImage && actualView.InternalID != 1 && 
-                                    !item.contentQr && !item.contentChart &&  !actualView.GeneralBorder, 
+                                    !actualView.GeneralBorder, 
             'content-first-border': !item.contentTitle && !item.contentImage && actualView.InternalID === 1,
             'content-body-image': item.contentImage && actualView.InternalID != 1,
             

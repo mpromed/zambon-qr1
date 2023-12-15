@@ -44,7 +44,7 @@
 </template>
   
 <script>
-import localTestData from '@/data/presentation-2.json'
+import localTestData from '@/data/presentation-3.json'
 import { mapGetters, mapActions } from 'vuex'
 import InfoContent from '@/components/InfoContent.vue'
 import GameSections from '@/components/GameSections.vue'

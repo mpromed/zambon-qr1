@@ -58,7 +58,7 @@ export default {
           data: this.contentQR.questionsObject
         })
         .then((response) => {
-          this.valueQR = this.votingURL + "#/" + response.data.data.uuid
+          this.valueQR = this.votingURL + "?uuid=" + response.data.data.uuid
           this.setSessionQR(response.data.data.uuid)
           this.setQuestionsQR(response.data.data)
         })
