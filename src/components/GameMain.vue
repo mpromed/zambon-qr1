@@ -32,10 +32,7 @@
         />
 
         <GameFooter 
-
         />
-
-        <!-- <div class="medicineCode">CMX-RU-000944 30012023</div> -->
 
       </div>      
     </div>
@@ -113,18 +110,4 @@ export default {
 </script>
 
 <style>
-    .medicineCode{
-        display: flex;
-        justify-content: end;
-        font-family: 'Open Sans';
-        font-style: normal;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 19px;
-        text-align: right;
-        color: #FFFFFF;
-        position: absolute;
-        bottom: -25px;
-        right: 0;
-    }
 </style>

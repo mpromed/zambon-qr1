@@ -24,7 +24,9 @@
     border-radius: 20px; */
 }
 .game-view-resume{
-    margin-top: -12vh;
+    margin-top: -10vh;
+    height: 100vh;
+    padding-bottom: 2vh;
 }
 .game-view-white{
     background-color: #fff;    
@@ -176,7 +178,7 @@
 }
 .content-body-qr{
     margin: 0;
-    width: 90%;
+    width: 50%;
     padding: 25px;
     border-radius: 60px !important;
     margin-top: 50px;
@@ -283,6 +285,9 @@
 }
 .resume-image{
     margin-top: -20vh !important;
+}
+.resume-image img{
+    height: 25vh;
 }
 .right-bottom-image{
     position: absolute;
@@ -1006,7 +1011,7 @@
         width: 77vw;
     }
   }
-  @media screen and (max-height: 710px){
+  @media screen and (max-height: 740px){
     .info-title{
         font-size: 32px;
     }
@@ -1058,6 +1063,32 @@
         font-size: 18px !important;
         line-height: 22px !important;
     }
+    .resume-image img{
+        height: 28vh;
+        margin-top: -3vh;
+    }
+    .content-wrapper-mid{
+        margin-bottom: 17vh;
+    }
+
+   
+    .medicineCode-first{
+      position: absolute;
+      bottom: 3vh;
+    }
+    .medicineCode-four{
+      margin-top: -2.5vh;
+      padding-bottom: 1.5vh;
+    }
+    .progress-wrapper{
+        /* margin-right: 139px; */
+        /* height: 73px; */
+        min-height: 63px;
+        /* margin-top: 20px; */
+        display: flex;
+        width: 100%;
+        align-items: end;
+    }
   }
   @media screen and (max-height: 660px){
     .image-text{
@@ -1070,12 +1101,19 @@
         line-height: 24px !important;
         padding: 5vh 10vw 6vh 7vw !important;
     }
+    .ten-image-single{
+        margin-top: -6vh;
+        margin-bottom: -8vh;
+    }
+    .ten-image-single img{
+        height: 50vh;
+    }
     .twelve-text{
         font-size: 18px !important;
     }
     .twelve-image-single{
-        margin-top: -3vh;
-        margin-bottom: -4vh;
+        margin-top: -1vh;
+        /* margin-bottom: -4vh; */
     }
     .twelve-image-single img{
         height: 30vh;
@@ -1138,8 +1176,69 @@
         font-size: 16px !important;
         line-height: 20px !important;
     }
+    .medicineCode{
+        max-width: 85vw;
+        width: 100%;
+        align-self: center;
+        font-family: 'Inter', sans-serif;
+        font-size: 12px;
+        line-height: 19px;
+        text-align: left;
+        /* color: #FFFFFF; */
+        color: black;
+        padding-top: 1vh;
+    }
+    .medicineCode-first{
+      position: absolute;
+      bottom: 2.2vh;
+    }
+    .medicineCode-four{
+      margin-top: -5vh;
+    }
+    .medicineCode-fifth{
+      position: absolute;
+      bottom: 0.6vh !important;
+    }
+    .medicineCode-border{
+      position: absolute;
+      bottom: 1.8vh;
+    }
+    .medicineCode-card{
+      margin-top: -2vh;
+      padding-top: 0;
+    }
+    .medicineCode-image{
+      bottom: 13vh !important;
+    }
+    .progress-text{
+        font-size: 14px;
+        line-height: 17px;
+    }
+    .progress-wrapper{
+        /* margin-right: 139px; */
+        /* height: 73px; */
+        min-height: 43px;
+        /* margin-top: 20px; */
+        display: flex;
+        width: 100%;
+        align-items: end;
+    }
   }
-  @media screen and (max-width: 1525px) and (max-height: 739px){
+  @media screen and (max-width: 1560px) and (max-height: 739px){
+    .info-title-nineteen{
+        margin-top: -26vh;
+    }
+    .content-fifth-subtitle{
+        height: 12vh;
+    }
+  }
+  @media screen and (max-width: 1480px) and (max-height: 739px){
+    .info-title-nineteen{
+        margin-top: -27vh;
+    }
+  }
+  /* @media screen and (max-width: 1525px) and (max-height: 739px){ */
+    @media screen and (max-width: 1px) and (max-height: 739px){
     /* .content-first-border {
         border: #0099A1 8px solid;
         border-radius: 20px;

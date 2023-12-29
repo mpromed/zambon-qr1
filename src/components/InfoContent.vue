@@ -80,20 +80,28 @@
         </InfoPercent>
         
     </div>
-
     <!-- <AcceptCheckbox
       v-if="actualView.acceptCheckbox"  
       :isAccept=isAccept
       @changeAccept = changeAccept
     /> -->
 
-  <!-- </div> -->
+    <div class="medicineCode"
+    :class="{'medicineCode-first': actualView.InternalID === 1,
+            'medicineCode-border': actualView.GeneralBorder,
+            'medicineCode-four': actualView.InternalID === 4 || actualView.InternalID === 24 || actualView.InternalID === 25,
+            'medicineCode-fifth': actualView.InternalID === 5,
+            'medicineCode-card': actualView.InternalID === 17 || actualView.InternalID === 18,
+            'medicineCode-image': actualView.InternalID === 19,
+                      }">Адаптировано из статьи " Вопросы системной и топической антибактериальной терапии острого риносинусита у ребенка" https://doi.org/10.21518/ms2023-145</div>
 
   </div>
   
     <UserFeedback
         v-if="actualView.feedback"
       />
+
+      
 
   </div>
   </template>
@@ -174,5 +182,38 @@ export default {
 </script>
 
 <style>
-
+.medicineCode{
+    max-width: 85vw;
+    width: 100%;
+    align-self: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 19px;
+    text-align: left;
+    /* color: #FFFFFF; */
+    color: black;
+    padding-top: 1vh;
+}
+.medicineCode-first{
+  position: absolute;
+  bottom: 4.2vh;
+}
+.medicineCode-four{
+  margin-top: -2vh;
+}
+.medicineCode-fifth{
+  position: absolute;
+  bottom: 0.6vh !important;
+}
+.medicineCode-border{
+  position: absolute;
+  bottom: 1.8vh;
+}
+.medicineCode-card{
+  margin-top: -2vh;
+  padding-top: 0;
+}
+.medicineCode-image{
+  bottom: 13vh !important;
+}
 </style>

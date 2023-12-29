@@ -53,6 +53,7 @@
         <div 
         :class="{'image-width-100-percent': contentImage[0].imageWidthPercent===100,
                 'first-image-single': actualView.InternalID === 1,
+                'ten-image-single': actualView.InternalID === 10,
                 'twelve-image-single': actualView.InternalID === 12}"
         class="image-single"
         v-if="!contentImage[0].isIcon && !contentImage[0].isRightBottom"
