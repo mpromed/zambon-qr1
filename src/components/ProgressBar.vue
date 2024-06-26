@@ -1,13 +1,13 @@
 <template>
     <div class="progress-wrapper">
 
-        <!-- <div class="progress-image-column">
+        <div class="progress-image-column">
             <div class="progress-image">
                 <img
                     v-if="rightAnswer && showRightAnswers"
                     :src='getImage()' alt="image">
             </div>
-        </div> -->
+        </div>
 
         <div class="progress-text-bar">
             <div class="progress-text" v-html="formattedProgressText"></div>
