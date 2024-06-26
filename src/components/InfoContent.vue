@@ -1,51 +1,51 @@
 <template>
   
-  <div class="content-overflow"
+<div class="content-overflow"
   
   >
   <!-- style="max-height: calc(100vh - 350px);" -->
-  <div :class="{'content-wrapper-border': actualView.GeneralBorder,
-                'content-nineteen-border': actualView.GeneralBorder && actualView.InternalID === 19,
-                'content-border-small': actualView.GeneralBorder && (actualView.InternalID === 10 || actualView.InternalID === 12) }" v-if="actualView.GeneralBorder"></div>
-  <div class="content-wrapper"
-    :class="{'content-wrapper-fifth': actualView.InternalID === 5,
-            'content-wrapper-second': actualView.InternalID === 2,
-            'content-wrapper-mid': actualView.InternalID === 3 || actualView.InternalID === 4 || actualView.InternalID === 9 || actualView.InternalID === 17 || actualView.InternalID === 18 }"
- 
-  >
+  <div class="icon-title-wrapper"
+  :class="{ 'icon-title-resume': actualView.InternalID === 1 || actualView.isResume,
+            'icon-title-border': isWrapperBorder,
+            }">
+    <InfoImage
+          v-if="actualView.bodyContent.find(item => item.contentImage && item.contentImage.some(img => img.isIcon))" 
+          :contentImage="actualView.bodyContent.find(item => item.contentImage && item.contentImage.some(img => img.isIcon)).contentImage"
+          :onGeneralBorder="true"
+        />
+    <InfoTitle
+        v-if="actualView.bodyContent.find(item => item.contentTitle)"
+        :contentTitle="actualView.bodyContent.find(item => item.contentTitle).contentTitle"
+        class="upper-title"
+      />   
+  </div>
+  <div class="content-wrapper-border" v-if="isWrapperBorder
+                                          "></div>
+  <div class="content-wrapper">
   
     <div class="content-body"
-    :class="{'content-body-border': !item.contentTitle && !item.contentImage && actualView.InternalID != 1 && 
-                                    !actualView.GeneralBorder, 
-            'content-first-border': !item.contentTitle && !item.contentImage && actualView.InternalID === 1,
-            'content-body-image': item.contentImage && actualView.InternalID != 1,
+    :class="{'content-no-border': isWrapperBorder,
+            'content-body-border': !item.contentTitle && !item.contentImage && actualView.InternalID != 1 && !actualView.isResume && !actualView.GeneralBorder, 
+            'content-first-border': !item.contentTitle && !item.contentImage && (actualView.InternalID === 1 || actualView.isResume),
+            'content-body-image': item.contentImage && !item.contentImage.some(img => img.isIcon) && actualView.InternalID != 1 && !actualView.isResume,
             
             'content-body-qr': item.contentQR,
-            'content-first-body': actualView.InternalID === 1 && !item.contentImage,
-            'content-first-image': item.contentImage && actualView.InternalID === 1,
-            'content-fifth-subtitle': item.contentText === '<p><b>Риноскопия:</b></p>',
             
             'content-title': item.contentTitle}"
         v-for="(item,index) in actualView.bodyContent"
         :key="index"
     >
-        <div :class="{'resume-border-diagnosis': item.contentTitle === 'Диагноз',
-                      'resume-border-medication': item.contentTitle === 'Лечение',
-                      'resume-border-results': item.contentTitle === 'Результаты'}">
+        <div>
 
         </div>
-
-
-        <InfoTitle
-          v-if="item.contentTitle"
-          :contentTitle="item.contentTitle"
-        >            
-        </InfoTitle>
 
         <InfoText
           v-if="item.contentText"
           :contentText="item.contentText"
           :InternalID="actualView.InternalID"
+          :centerText="actualView.InternalID === 1 || actualView.isResume"
+          :isWrapperBorder="isWrapperBorder"
+          :isUnderImage="isUnderImage(index)"
         >            
         </InfoText>
         
@@ -69,8 +69,10 @@
         </ChartQR>        
 
         <InfoImage
-          v-if="item.contentImage"
+          v-if="item.contentImage &&  !item.contentImage.some(img => img.isIcon)"
           :contentImage="item.contentImage"
+          :onGeneralBorder="false"
+          :centerImage="actualView.InternalID === 1 || actualView.isResume"
         >
         </InfoImage>
 
@@ -148,7 +150,15 @@ export default {
           "stepNumber",
           "actualView",
           "actualProperty"
-      ])
+      ]),
+      isWrapperBorder() {
+        return !this.actualView.isResume &&
+              this.actualView.bodyContent &&
+              (this.actualView.bodyContent.some(item => item.contentImageText) ||
+              (this.actualView.bodyContent.some(item => item.contentImage && item.contentImage.some(img => !img.isIcon)) &&
+              this.actualView.bodyContent.some(item => item.contentImage && item.contentImage.some(img => img.isIcon)) &&
+              this.actualView.bodyContent.some(item => item.contentText)));
+      },
       // classBodyContent(){
       //   if (this.actualView.acceptCheckbox) {
       //     return "px-28 py-6 border-b border-slate-700 flex flex-col"
@@ -168,11 +178,59 @@ export default {
         this.setAcceptCheckbox(this.isAccept)
       },
 
+      isUnderImage(index) {
+        // Ищем индекс предыдущего элемента с contentImage
+        for (let i = index - 1; i >= 0; i--) {
+          if (this.actualView.bodyContent[i].contentImage && !this.actualView.bodyContent[i].contentImage.some(img => img.isIcon)) {
+            return true;
+          }
+        }
+        return false;
+      },
+
     }
 
 }
 </script>
 
 <style>
+.content-wrapper-border{
+    position: absolute;
+    border: #0099A1 5px solid;
+    border-radius: 20px;
+    width: 85vw;
+    height: 84vh;
+    margin-bottom: -12vh;
+    background: white;
+    z-index: 0;
+}
+.content-body{
+    z-index: 1;
+    max-width: 85vw;
+    min-width: 200px;
+    height: 100%;
+    margin-right: 6vw;
+    margin-left: 6vw;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+.content-body-border{
+    border: #0099A1 5px solid;
+    background: white;
+    border-radius: 20px;
+    min-width: 85vw;
+    /* padding: 75px 120px 60px 120px; */
+}
+.content-no-border{
+  border: none !important;
+  background: none !important;
+  min-height: 0 !important;
+}
 
+.upper-title{
+  margin-left: 3vw !important;
+  margin-top: -2.5vh;
+/* padding-bottom: 8vh; */
+}
 </style>

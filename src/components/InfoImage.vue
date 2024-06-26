@@ -34,16 +34,25 @@
     <div
         v-else-if="contentImage.length === 1"
         class="content-image-single"
+
     >
-        <div v-if="contentImage[0].isIcon" class="icon-image"
-            :class="{'icon-image-nineteen': actualView.InternalID === 19}">
+        <div v-if="contentImage[0].isIcon && onGeneralBorder != true" class="icon-image">
             <img
             v-if="contentImage[0].image"
             :src="getImage(0)" alt="image" 
             >
         </div>
-        <div v-if="contentImage[0].isRightBottom" class="right-bottom-image"
-            :class="{'resume-image': actualView.InternalID > 22}">
+
+        <div v-if="contentImage[0].isIcon && onGeneralBorder" class="icon-image-general">
+            <img
+            v-if="contentImage[0].image"
+            :src="getImage(0)" alt="image" 
+            >
+        </div>
+
+
+
+        <div v-if="contentImage[0].isRightBottom" class="right-bottom-image">
             <img
             v-if="contentImage[0].image"
             :src="getImage(0)" alt="image" 
@@ -52,8 +61,7 @@
 
         <div 
         :class="{'image-width-100-percent': contentImage[0].imageWidthPercent===100,
-                'first-image-single': actualView.InternalID === 1,
-                'twelve-image-single': actualView.InternalID === 12}"
+                'image-medium-center': centerImage}"
         class="image-single"
         v-if="!contentImage[0].isIcon && !contentImage[0].isRightBottom"
         >
@@ -87,26 +95,44 @@ import ImageBottomLabelSecond from '@/components/ImageBottomLabelSecond.vue'
 import { mapGetters } from 'vuex'
 
 export default {
-    name: 'InfoImage',
-    components: {
-        // ImageTopLabel,
-        ImageBottomLabel,
-        ImageBottomLabelSecond
+  name: 'InfoImage',
+  components: {
+    // ImageTopLabel,
+    ImageBottomLabel,
+    ImageBottomLabelSecond
+  },
+  props: {
+    contentImage: {
+      type: Array,
+      required: true
     },
-    props: {
-        contentImage: []
+    onGeneralBorder: {
+      type: Boolean,
+      required: true
     },
-    methods: {
-        getImage(index) {
-            return require(`@/assets/images/${this.contentImage[index].image}`)
-        }
+    centerImage: {
+      type: Boolean,
+      required: true
+    }
+  },
+  methods: {
+    getImage(index) {
+      return require(`@/assets/images/${this.contentImage[index].image}`)
     },
-    computed: {
-      ...mapGetters([
-          "actualView",
-      ])
-   
-    },
+    logData() {
+        console.log("this.centerImage")
+      console.log(this.centerImage)
+    }
+  },
+  computed: {
+    ...mapGetters([
+        "actualView",
+    ])
+  },
+  mounted() {
+    // Вызовим logData, когда компонент будет смонтирован
+    this.logData();
+  }
 }
 </script>
   
