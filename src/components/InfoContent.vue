@@ -7,6 +7,7 @@
   <div class="icon-title-wrapper"
   :class="{ 'icon-title-resume': actualView.InternalID === 1 || actualView.isResume,
             'icon-title-border': isWrapperBorder,
+            'icon-title-eight': actualView.InternalID === 99999,
             }">
     <InfoImage
           v-if="actualView.bodyContent.find(item => item.contentImage && item.contentImage.some(img => img.isIcon))" 
@@ -17,6 +18,7 @@
         v-if="actualView.bodyContent.find(item => item.contentTitle)"
         :contentTitle="actualView.bodyContent.find(item => item.contentTitle).contentTitle"
         class="upper-title"
+        :class="{ 'upper-title-bordered': isWrapperBorder}"
       />   
   </div>
   <div class="content-wrapper-border" v-if="isWrapperBorder
@@ -26,7 +28,8 @@
     <div class="content-body"
     :class="{'content-no-border': isWrapperBorder,
             'content-body-border': !item.contentTitle && !item.contentImage && actualView.InternalID != 1 && !actualView.isResume && !actualView.GeneralBorder, 
-            'content-first-border': !item.contentTitle && !item.contentImage && (actualView.InternalID === 1 || actualView.isResume),
+            'content-first-border': !item.contentTitle && !item.contentImage && actualView.InternalID === 1,
+            'content-resume-border': !item.contentTitle && !item.contentImage && actualView.isResume,
             'content-body-image': item.contentImage && !item.contentImage.some(img => img.isIcon) && actualView.InternalID != 1 && !actualView.isResume,
             
             'content-body-qr': item.contentQR,
@@ -46,6 +49,7 @@
           :centerText="actualView.InternalID === 1 || actualView.isResume"
           :isWrapperBorder="isWrapperBorder"
           :isUnderImage="isUnderImage(index)"
+          @update-lines="updateTotalLines"
         >            
         </InfoText>
         
@@ -73,6 +77,8 @@
           :contentImage="item.contentImage"
           :onGeneralBorder="false"
           :centerImage="actualView.InternalID === 1 || actualView.isResume"
+          :totalLines="totalLines"
+          :internalId="actualView.InternalID"
         >
         </InfoImage>
 
@@ -131,6 +137,8 @@ export default {
         ],
         type: 1,
       },
+      totalLines: 0,
+      linesPerComponent: {}
 
       }
     },
@@ -173,6 +181,15 @@ export default {
           "setAcceptCheckbox"
       ]),
 
+      updateTotalLines(internalID, lines) {
+        this.linesPerComponent = {
+          ...this.linesPerComponent,
+          [internalID]: lines
+        };
+        this.totalLines = Object.values(this.linesPerComponent).reduce((sum, lines) => sum + lines, 0);
+        console.log("totalLines: " + this.totalLines)
+      },
+
       changeAccept() {
         this.isAccept = !this.isAccept
         this.setAcceptCheckbox(this.isAccept)
@@ -200,7 +217,7 @@ export default {
     border-radius: 20px;
     width: 85vw;
     height: 84vh;
-    margin-bottom: -12vh;
+    margin-bottom: -17vh;
     background: white;
     z-index: 0;
 }
@@ -229,8 +246,14 @@ export default {
 }
 
 .upper-title{
+  padding-top: 5vh !important;
   margin-left: 3vw !important;
-  margin-top: -2.5vh;
-/* padding-bottom: 8vh; */
+  /* margin-top: -2.5vh; */
+  /* padding-bottom: 8vh; */
 }
+
+/* .upper-title-bordered{
+  padding-top: 5vh !important;
+  margin-left: 3vh !important;
+} */
 </style>

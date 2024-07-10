@@ -61,7 +61,8 @@
 
         <div 
         :class="{'image-width-100-percent': contentImage[0].imageWidthPercent===100,
-                'image-medium-center': centerImage}"
+                'image-medium-center': centerImage,
+                'bigger-image': internalId == 9}"
         class="image-single"
         v-if="!contentImage[0].isIcon && !contentImage[0].isRightBottom"
         >
@@ -113,6 +114,13 @@ export default {
     centerImage: {
       type: Boolean,
       required: true
+    },
+    totalLines: {
+      type: Number,
+      required: false
+    },
+    internalId: {
+      type: Number,
     }
   },
   methods: {
@@ -120,8 +128,6 @@ export default {
       return require(`@/assets/images/${this.contentImage[index].image}`)
     },
     logData() {
-        console.log("this.centerImage")
-      console.log(this.centerImage)
     }
   },
   computed: {
@@ -137,6 +143,11 @@ export default {
 </script>
   
 <style>
-
+.bigger-image{
+  height: 50vh;
+}
+.bigger-image img{
+  height: 50vh;
+}
 </style>
   

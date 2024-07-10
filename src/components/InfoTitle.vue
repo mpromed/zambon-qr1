@@ -2,7 +2,6 @@
     <div
     v-html = "contentTitle"
     class="info-title"   
-    :class="{'info-title-nineteen': actualView.InternalID === 19}" 
     >            
     </div>
 </template>

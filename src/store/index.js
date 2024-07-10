@@ -21,7 +21,8 @@ export default createStore({
       disagreeDiagnosis: false,
       stars: 0,
       comment: '',
-      interestingCase: ''
+      interestingCase: '',
+      totalLines: 0
     },
     windowHeight: window.innerHeight,
     questionsQR: {},
@@ -236,6 +237,9 @@ export default createStore({
     setSessionQR3(state, session){
       state.sessionQR3 = session
     },
+    updateTotalLines(state, lines) {
+      state.totalLines += lines;
+    }
     
 
   },
